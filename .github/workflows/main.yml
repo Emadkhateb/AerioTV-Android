@@ -14,8 +14,9 @@ jobs:
           distribution: temurin
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
-      - run: chmod +x gradlew && ./gradlew assembleDebug
+      
+      - run: chmod +x gradlew && ./gradlew assembleGithubDebug
       - uses: actions/upload-artifact@v4
         with:
           name: aeriotv-debug
-          path: app/build/outputs/apk/debug/*.apk
+          path: app/build/outputs/apk/github/debug/*.apk
